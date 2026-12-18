@@ -1,0 +1,42 @@
+/* Một màn đấu toàn khung: canvas nền, HUD vẽ trên canvas, nút bấm HTML nổi phía trên */
+:root{
+  color-scheme:dark;
+  --ink:#07040c; --panel:rgba(14,8,24,.9); --line:rgba(190,140,255,.35);
+  --text:#f2eaff; --muted:#b7a6d0; --violet:#b47cff; --gold:#ffc24a;
+  --display:'Alfa Slab One','Be Vietnam Pro',serif; --body:'Be Vietnam Pro',system-ui,sans-serif;
+}
+html,body{height:100%}
+body{background:var(--ink);color:var(--text);font-family:var(--body);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:relative;height:100%;min-height:360px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button{font:600 13px var(--body);color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:9px 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#bar{position:absolute;left:0;right:0;top:94px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));pointer-events:none}
+#bar button,#bar select{pointer-events:auto}
+#bar button,#bar select{padding:7px 10px;font-size:12px}
+select{font:800 13px var(--body);color:#1c0f00;background:var(--gold);border:1px solid var(--gold);border-radius:4px;max-width:100%;cursor:pointer}
+select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+option{background:#1a0f28;color:var(--text)}
+#mode{background:var(--violet);border-color:var(--violet);color:#14072a;font-weight:800}
+#help{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));max-height:80%;overflow:auto;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;z-index:5}
+#help h2{font:400 20px var(--display);margin:0 0 10px;color:var(--violet)}
+#help table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+#help td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}
+#help td:first-child{white-space:nowrap;padding-right:14px;color:var(--gold);font-weight:600}
+#help p{font-size:12px;color:var(--muted);margin:10px 0 12px}
+.pad{position:absolute;bottom:12px;display:grid;gap:8px}
+#dpad{left:max(16px,env(safe-area-inset-left,0px));grid-template-columns:repeat(3,54px);grid-template-areas:". up ." "left down right"}
+#acts{right:max(16px,env(safe-area-inset-right,0px));grid-template-columns:repeat(2,64px)}
+#sk{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:132px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 32px)}
+#sk button{width:40px;height:40px;padding:0;font-weight:800;background:rgba(14,8,24,.62);touch-action:none}
+#sk button.on{background:var(--gold);color:#1c0f00}
+@media (pointer:fine){#sk{bottom:12px}}
+.pad button{height:52px;padding:0;font-size:12px;touch-action:none;background:rgba(14,8,24,.62)}
+.pad button.on{background:var(--violet);color:#14072a}
+#skills{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#keys{margin:0;font-size:12px;line-height:1.4;color:var(--muted);text-align:center}
+#keys b{color:var(--gold);font-weight:800}
+#chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#chips button{padding:7px 11px;font-size:12px}
+#chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1c0f00;font-weight:800}
+@media (max-width:420px){#dpad{grid-template-columns:repeat(3,44px)}#acts{grid-template-columns:repeat(2,56px)}.pad{gap:5px}.pad button{height:46px;font-size:11px}}

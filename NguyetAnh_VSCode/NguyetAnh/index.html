@@ -1,0 +1,48 @@
+<title>Nguyệt Ảnh</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+
+<div id="stage">
+  <canvas id="c" aria-label="Màn đấu vũ khí bóng đen"></canvas>
+  <div id="bar">
+    <select id="weapon" aria-label="Chọn vũ khí"></select>
+    <button id="mode">Tự chơi</button>
+    <button id="helpBtn">Bảng chiêu</button>
+    <button id="slow" aria-pressed="false">Chậm: tắt</button>
+    <button id="snd">Tiếng: tắt</button>
+  </div>
+  <div id="help" hidden>
+    <h2>Bảng chiêu</h2>
+    <table>
+      <tr><td>A / D, W</td><td>Đi, nhảy</td></tr>
+      <tr><td>J</td><td>Đòn thường, bấm liên tiếp để nối</td></tr>
+      <tr><td>K</td><td>Đòn mạnh</td></tr>
+      <tr><td>Tiến + K</td><td>Lướt tới tấn công</td></tr>
+      <tr><td>S + K</td><td>Hất tung. Trúng thì bấm W để đuổi theo</td></tr>
+      <tr><td>S + J</td><td>Đòn thấp</td></tr>
+      <tr><td>Trên không J, K</td><td>Chém trên không, bổ xuống</td></tr>
+      <tr><td>L</td><td>Giữ để đỡ. Bấm đúng lúc để phản đòn</td></tr>
+      <tr><td>Space</td><td>Lướt ra sau lưng</td></tr>
+      <tbody id="skillRows"></tbody>
+    </table>
+    <p>U dùng chiêu 1, I dùng tuyệt kỹ. Đây là demo trên web, hình ảnh bản Unity sẽ khác.</p>
+    <button id="close">Đóng</button>
+  </div>
+  <div id="skills">
+    <p id="keys" aria-live="polite"></p>
+    <div id="chips"></div>
+  </div>
+  <div id="sk" hidden></div>
+  <div class="pad" id="dpad" hidden>
+    <button data-k="up" style="grid-area:up">▲</button>
+    <button data-k="left" style="grid-area:left">◀</button>
+    <button data-k="down" style="grid-area:down">▼</button>
+    <button data-k="right" style="grid-area:right">▶</button>
+  </div>
+  <div class="pad" id="acts" hidden>
+    <button data-k="blink">Lướt</button><button data-k="block">Đỡ</button>
+    <button data-k="heavy">Mạnh</button><button data-k="slash">Chém</button>
+  </div>
+</div>
+
+<script src="js/game.js"></script>
